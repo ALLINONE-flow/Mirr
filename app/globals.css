@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 158 64% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 158 64% 52%;
+    --radius: 0.75rem;
+    
+    /* Emerald theme specific variables */
+    --emerald-50: 166 100% 97%;
+    --emerald-100: 167 85% 89%;
+    --emerald-500: 160 84% 39%;
+    --emerald-600: 158 64% 52%;
+    --emerald-700: 157 69% 38%;
+    --emerald-900: 155 100% 6%;
+  }
+
+  .dark {
+    /* Emerald Dark Theme - Black background with emerald accents */
+    --background: 0 0% 0%; /* Pure black */
+    --foreground: 0 0% 100%; /* Pure white text */
+    --card: 0 0% 0%; /* Pure black cards */
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 160 84% 39%; /* Emerald primary */
+    --primary-foreground: 0 0% 100%; /* White text on emerald */
+    --secondary: 0 0% 20%; /* Dark gray secondary */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%; /* Gray text */
+    --accent: 160 84% 39%; /* Emerald accent */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%; /* Dark gray borders */
+    --input: 0 0% 10%; /* Very dark gray inputs */
+    --ring: 160 84% 39%; /* Emerald focus ring */
+    
+    /* Emerald theme specific variables for dark mode */
+    --emerald-50: 166 100% 97%;
+    --emerald-100: 167 85% 89%;
+    --emerald-500: 160 84% 39%;
+    --emerald-600: 158 64% 52%;
+    --emerald-700: 157 69% 38%;
+    --emerald-900: 155 100% 6%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar - Emerald themed */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: hsl(0 0% 10%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(158 64% 52%);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(157 69% 38%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: hsl(160 84% 39%);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: hsl(158 64% 52%);
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-in-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s infinite;
+}
+
+/* Custom utilities */
+.text-gradient {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Status indicators */
+.status-online {
+  @apply bg-green-500;
+}
+
+.status-offline {
+  @apply bg-gray-400;
+}
+
+.status-busy {
+  @apply bg-red-500;
+}
+
+.status-away {
+  @apply bg-yellow-500;
+}
+
+/* Priority indicators */
+.priority-low {
+  @apply text-green-600 bg-green-50 border-green-200;
+}
+
+.dark .priority-low {
+  @apply text-green-400 bg-green-900/30 border-green-800;
+}
+
+.priority-medium {
+  @apply text-yellow-600 bg-yellow-50 border-yellow-200;
+}
+
+.dark .priority-medium {
+  @apply text-yellow-400 bg-yellow-900/30 border-yellow-800;
+}
+
+.priority-high {
+  @apply text-red-600 bg-red-50 border-red-200;
+}
+
+.dark .priority-high {
+  @apply text-red-400 bg-red-900/30 border-red-800;
+}
+
+/* Loading states */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+.dark .skeleton {
+  @apply bg-gray-700;
+}
+
+.loading-dots::after {
+  content: "";
+  animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    content: "";
+  }
+  40% {
+    content: ".";
+  }
+  60% {
+    content: "..";
+  }
+  80%,
+  100% {
+    content: "...";
+  }
+}
+
+/* Green theme specific styles */
+.btn-primary {
+  @apply bg-green-600 hover:bg-green-700 text-white;
+}
+
+.btn-secondary {
+  @apply bg-green-100 hover:bg-green-200 text-green-800;
+}
+
+.dark .btn-secondary {
+  @apply bg-green-900/30 hover:bg-green-900/40 text-green-400;
+}
+
+.link-primary {
+  @apply text-green-600 hover:text-green-700;
+}
+
+.dark .link-primary {
+  @apply text-green-400 hover:text-green-300;
+}
+
+.border-primary {
+  @apply border-green-600;
+}
+
+.bg-primary {
+  @apply bg-green-600;
+}
+
+.text-primary {
+  @apply text-green-600;
+}
+
+.dark .text-primary {
+  @apply text-green-400;
+}
+
+/* Emerald-themed styles for both light and dark modes */
+.consultation-card {
+  @apply bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300;
+}
+
+.dark .consultation-card {
+  @apply bg-card border-border shadow-none hover:shadow-lg hover:shadow-emerald-500/10;
+}
+
+.doctor-card {
+  @apply bg-white rounded-lg border border-gray-200 hover:shadow-md transition-all duration-300;
+}
+
+.dark .doctor-card {
+  @apply bg-card border-border hover:shadow-md hover:shadow-emerald-500/10;
+}
+
+.specialty-card {
+  @apply bg-white rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300 cursor-pointer border border-gray-100;
+}
+
+.dark .specialty-card {
+  @apply bg-card border-border hover:shadow-lg hover:shadow-emerald-500/10;
+}
+
+.feature-icon {
+  @apply w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center transition-all duration-300;
+}
+
+.dark .feature-icon {
+  @apply bg-emerald-500/20 text-emerald-400;
+}
+
+.nav-link {
+  @apply text-gray-700 hover:text-green-600 font-medium transition-colors duration-300;
+}
+
+.dark .nav-link {
+  @apply text-gray-300 hover:text-emerald-400;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 50%, #f0fdf4 100%);
+}
+
+.dark .hero-gradient {
+  background: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(220 39% 11%) 50%, hsl(222 47% 11%) 100%);
+}
+
+/* Emerald theme toggle and component enhancements */
+.emerald-glow {
+  box-shadow: 0 0 20px hsl(158 64% 52% / 0.3);
+}
+
+.dark .emerald-glow {
+  box-shadow: 0 0 20px hsl(158 64% 52% / 0.4);
+}
+
+/* Performance indicators with emerald theming */
+.performance-bar {
+  @apply bg-gray-200 rounded-full overflow-hidden;
+}
+
+.dark .performance-bar {
+  @apply bg-muted;
+}
+
+.performance-fill {
+  @apply bg-gradient-to-r from-emerald-500 to-emerald-600 h-full transition-all duration-500 ease-out;
+}
+
+/* Button variants for Emerald theme */
+.btn-emerald {
+  @apply bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2 rounded-lg transition-all duration-300;
+}
+
+.btn-emerald-outline {
+  @apply border border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white font-medium px-4 py-2 rounded-lg transition-all duration-300;
+}
+
+.dark .btn-emerald-outline {
+  @apply border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-black;
+}
